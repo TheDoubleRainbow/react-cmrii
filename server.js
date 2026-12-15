@@ -59,14 +59,12 @@ const getRecommendation = (primaryItem, items) => {
     }
   });
 
-  const recomMap = {
-
-  };
+  const recomMap = Object.create(null);
 
   for (let validStat of validStatistics) {
     for (let statItem of validStat) {
       if (statItem.name !== primaryItem && statItem.rate >= 0) {
-        mapItem = recomMap[statItem.name];
+        const mapItem = recomMap[statItem.name];
         recomMap[statItem.name] = { 
           rate: mapItem ? mapItem.rate + statItem.rate : statItem.rate, 
           i: mapItem ? mapItem.i + 1 : 1 

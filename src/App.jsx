@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   BrowserRouter as Router,
-  Switch,
+  Routes,
   Route
 } from 'react-router-dom'
 
@@ -16,14 +16,10 @@ function App({items}) {
   return (
     <div className="cmrii">
       <Router>
-        <Switch>
-          <Route path="/result">
-            <ResultView items={items} />
-          </Route>
-          <Route path="/">
-            <HomeView items={items} />
-          </Route>
-        </Switch>
+        <Routes>
+          <Route path="/result" element={<ResultView items={items} />} />
+          <Route path="*" element={<HomeView items={items} />} />
+        </Routes>
       </Router>
     </div>
   );

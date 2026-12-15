@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { GraphElement } from '../components/GraphElement';
 import store from '../store/store';
 import { findItem, resultToArray, sendStatistics } from '../utils/result';
 
 export default function ResultView({ items }) {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const result = store.getState().result;
   const resultArray = resultToArray(result);
@@ -18,7 +18,7 @@ export default function ResultView({ items }) {
   }, [resultArray])
 
   if(!resultArray.length) {
-    history.push('/');
+    navigate('/');
     return null;
   }
 

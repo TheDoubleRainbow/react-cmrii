@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import store from '../store/store';
 import { CompareItem } from '../components/CompareItem';
@@ -19,7 +19,7 @@ export default function HomeView({items: alternativesList}) {
   const compares = useMemo(() => shuffle(
     buldComparesList(alternativesList), [alternativesList]), [alternativesList]
   );
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const compareItems = useCallback(() => {
     setResults(handleAnswer(compares[activeCompare], results, value, MAX_SLIDER_VALUE));
@@ -28,7 +28,7 @@ export default function HomeView({items: alternativesList}) {
       setValue(MAX_SLIDER_VALUE/2);
     } else {
       store.dispatch({ type: "SET_RESULT", payload: results })
-      history.push('/result');
+      navigate('/result');
     }
   }, [compares, results, value, activeCompare, history]);
 
